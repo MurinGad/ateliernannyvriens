@@ -4,7 +4,7 @@
    ========================================================= */
 const SITE = {
   contact: { naam: "Floris Janssen", rol: ["kleinzoon van Nanny", "Nanny's grandson"], tel: "+31 6 13369666", whatsapp: "31613369666", email: "info@fluringroup.com" },
-  verkoper: { naam: "Peter Vriens", adres: "", kvk: "", handelsnaam: "Modern Art Lease & Sale" } // invullen: naam van opa, adres, KvK-nummer
+  verkoper: { naam: "Peter Vriens", adres: "", kvk: "", handelsnaam: "" } // invullen: naam van opa, adres, KvK-nummer
 };
 const META = {
   /* Titels en maten van haar eigen website (nannyvriens.nl). Maten: breedte × hoogte in cm. Bij tweeluiken: maat per paneel. */
@@ -527,7 +527,7 @@ const vDesigners = () => `
     <div style="margin-top:48px;max-width:520px">${personCard(null)}</div>
   </div></section>`;
 
-function seller(){ const v=SITE.verkoper; return [v.naam||L("de erven van Nanny Vriens-Koudenburg","the heirs of Nanny Vriens-Koudenburg"), v.handelsnaam?L(`handelend onder de naam ${v.handelsnaam}`,`trading as ${v.handelsnaam}`):null, v.adres||null, v.kvk?`KvK ${v.kvk}`:null].filter(Boolean).join(", "); }
+function seller(){ const v=SITE.verkoper; return [v.naam?v.naam+L(", echtgenoot van Nanny Vriens-Koudenburg, als particulier uit haar nalatenschap",", husband of Nanny Vriens-Koudenburg, as a private individual from her estate"):L("de erven van Nanny Vriens-Koudenburg","the heirs of Nanny Vriens-Koudenburg"), v.handelsnaam?L(`handelend onder de naam ${v.handelsnaam}`,`trading as ${v.handelsnaam}`):null, v.adres||null, v.kvk?`KvK ${v.kvk}`:null].filter(Boolean).join(", "); }
 const vTerms = () => `
   <div class="page-head"><div class="wrap"><div class="label">${L("Juridisch","Legal")}</div><h1 class="display" style="margin-top:14px">${L("Algemene voorwaarden","Terms of sale")}</h1></div></div>
   <div class="wrap"><div class="legal">
