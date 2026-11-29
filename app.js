@@ -68,7 +68,7 @@ const desc = w => L(w.d, w.e);
 const status = id => M(id).status || "beschikbaar";
 const fmtEUR = n => "€ " + Number(n).toLocaleString("nl-NL");
 const dimText = id => { const m=M(id); if(!m.w||!m.h) return null; return m.panelen ? `${m.panelen} × ${m.w} × ${m.h} cm` : `${m.w} × ${m.h} cm`; };
-const IMGV = "20261113a", T = id => `img/t/NV-${id}.jpg?v=${IMGV}`, LG = id => `img/l/NV-${id}.jpg?v=${IMGV}`;
+const IMGV = "20261129w", T = id => `img/t/NV-${id}.webp?v=${IMGV}`, LG = id => `img/l/NV-${id}.webp?v=${IMGV}`, TS = id => `img/s/NV-${id}.webp?v=${IMGV} 400w, img/t/NV-${id}.webp?v=${IMGV} 760w`, LS = id => `img/m/NV-${id}.webp?v=${IMGV} 1000w, img/l/NV-${id}.webp?v=${IMGV} 1600w`;
 const GAP = Object.fromEntries(WORKS.filter(w=>w.gaps).map(w=>[w.id,w.gaps]));
 function dipMask(img){ const m=(img.getAttribute("src")||"").match(/NV-(\d{3})\.jpg/); const g=m&&GAP[m[1]];
   const v=g?`linear-gradient(to right,${g.map(([a,b],i)=>`#000 ${i?g[i-1][1]:0}%,#000 ${a}%,transparent ${a}%,transparent ${b}%`).join(",")},#000 ${g[g.length-1][1]}%,#000 100%)`:"";
@@ -121,8 +121,8 @@ function chrome(){
 
 /* ---------- views ---------- */
 function vHome(){
-  const strip = HIGHLIGHTS.map(id=>`<a href="#werk-${id}"><img src="${T(id)}" alt="Nanny Vriens-Koudenburg, ${esc(title(id))}" loading="lazy" style="aspect-ratio:${byId[id].ar}"><div class="cap"><span class="it" style="color:var(--ink)">${esc(title(id))}</span></div></a>`).join("");
-  const themes = Object.keys(THEMES).map(k=>`<a class="theme" href="#collectie" data-theme-link="${k}"><div class="ph"><img src="${T(THEME_COVER[k])}" alt="" loading="lazy"></div><div><h3>${thName(k)}</h3><span class="num">${WORKS.filter(w=>w.thema===k).length} ${L("werken","works")}</span></div></a>`).join("");
+  const strip = HIGHLIGHTS.map(id=>`<a href="#werk-${id}"><img src="${T(id)}" srcset="${TS(id)}" sizes="(max-width:700px) 50vw, 400px" alt="Nanny Vriens-Koudenburg, ${esc(title(id))}" loading="lazy" style="aspect-ratio:${byId[id].ar}"><div class="cap"><span class="it" style="color:var(--ink)">${esc(title(id))}</span></div></a>`).join("");
+  const themes = Object.keys(THEMES).map(k=>`<a class="theme" href="#collectie" data-theme-link="${k}"><div class="ph"><img src="${T(THEME_COVER[k])}" srcset="${TS(THEME_COVER[k])}" sizes="(max-width:700px) 50vw, 400px" alt="" loading="lazy"></div><div><h3>${thName(k)}</h3><span class="num">${WORKS.filter(w=>w.thema===k).length} ${L("werken","works")}</span></div></a>`).join("");
   return `
   <section class="hero"><div class="wrap">
     <div>
@@ -132,7 +132,7 @@ function vHome(){
       <p class="lead">${L("Ruim dertig jaar schilderde Nanny in primaire kleuren, bij voorkeur op groot formaat. Na haar overlijden bewaarde haar familie de werken uit haar atelier. Nu zoekt elk werk een nieuw thuis.","For more than thirty years Nanny painted in primary colours, preferably on a large scale. After her death her family kept the works from her studio. Now each one is looking for a new home.")}</p>
       <div class="ctas"><a class="btn" href="#collectie">${L("Bekijk de collectie","View the collection")}</a><a class="btn ghost" href="#vind">${L("Welk werk past bij u?","Which work suits you?")}</a></div>
     </div>
-    <figure><img src="img/portret.jpg" alt="${L("Portret van Nanny Vriens-Koudenburg","Portrait of Nanny Vriens-Koudenburg")}"><figcaption class="cap">Nanny Vriens-Koudenburg (1939–2024)</figcaption></figure>
+    <figure><img src="img/portret.webp" alt="${L("Portret van Nanny Vriens-Koudenburg","Portrait of Nanny Vriens-Koudenburg")}"><figcaption class="cap">Nanny Vriens-Koudenburg (1939–2024)</figcaption></figure>
   </div></section>
 
   <section class="band"><div class="wrap split">
@@ -142,7 +142,7 @@ function vHome(){
       <p class="muted" style="margin-top:16px;max-width:44ch">${L("Drie vragen over uw ruimte, de sfeer die u zoekt en uw kleur. Daarna tonen we de werken die het best bij u passen.","Three questions about your space, the mood you are after and your colour. Then we show you the works that suit you best.")}</p>
       <div style="margin-top:28px"><a class="btn" href="#vind">${L("Start de keuzehulp","Start")}</a></div>
     </div>
-    <div class="mosaic">${["010","167","136","146"].map(id=>`<a href="#werk-${id}" aria-label="${esc(title(id))}"><img src="${T(id)}" alt="" loading="lazy"></a>`).join("")}</div>
+    <div class="mosaic">${["010","167","136","146"].map(id=>`<a href="#werk-${id}" aria-label="${esc(title(id))}"><img src="${T(id)}" srcset="${TS(id)}" sizes="(max-width:700px) 50vw, 400px" alt="" loading="lazy"></a>`).join("")}</div>
   </div></section>
 
   <section><div class="wrap">
@@ -161,7 +161,7 @@ function vHome(){
   </div></section>
 
   <section><div class="wrap split">
-    <figure style="margin:0"><img src="img/atelier.jpg" alt="${L("Nanny in haar atelier, voor een groot rood doek op de ezel","Nanny in her studio, in front of a large red canvas on the easel")}" style="width:100%"><figcaption class="cap">${L("In haar atelier, met","In her studio, with")} <a href="#werk-057"><span class="it">De Tram</span></a> ${L("op de ezel.","on the easel.")}</figcaption></figure>
+    <figure style="margin:0"><img src="img/atelier.webp" alt="${L("Nanny in haar atelier, voor een groot rood doek op de ezel","Nanny in her studio, in front of a large red canvas on the easel")}" style="width:100%"><figcaption class="cap">${L("In haar atelier, met","In her studio, with")} <a href="#werk-057"><span class="it">De Tram</span></a> ${L("op de ezel.","on the easel.")}</figcaption></figure>
     <div>
       <div class="label">${L("Het verhaal","Her story")}</div>
       <h2 class="h2 display">${L("Een leven in kleur","A life in colour")}</h2>
@@ -186,7 +186,7 @@ function vHome(){
       </ol>
       <div style="margin-top:28px"><a class="btn" href="#contact" data-inquire-type="trial">${L("Vraag proefhangen aan","Request a home trial")}</a></div>
     </div>
-    <div class="framed" style="background:var(--wall)"><a href="#werk-093"><img src="${T("093")}" alt="Nanny Vriens-Koudenburg, Rode Daken" loading="lazy"></a></div>
+    <div class="framed" style="background:var(--wall)"><a href="#werk-093"><img src="${T("093")}" srcset="${TS("093")}" sizes="(max-width:700px) 50vw, 400px" alt="Nanny Vriens-Koudenburg, Rode Daken" loading="lazy"></a></div>
   </div></section>
 
   <section><div class="wrap">
@@ -238,7 +238,7 @@ function vCollection(){
 function cardHTML(w,h){
   const id=w.id;
   return `<a class="card" href="#werk-${id}" style="width:${(w.ar*h).toFixed(1)}px">
-    <div class="ph" style="--c:${w.avg};height:${h.toFixed(1)}px"><img src="${T(id)}" alt="Nanny Vriens-Koudenburg, ${esc(title(id))}" loading="lazy" decoding="async" onload="this.classList.add('ld')">
+    <div class="ph" style="--c:${w.avg};height:${h.toFixed(1)}px"><img src="${T(id)}" srcset="${TS(id)}" sizes="(max-width:700px) 50vw, 400px" alt="Nanny Vriens-Koudenburg, ${esc(title(id))}" loading="lazy" decoding="async" onload="this.classList.add('ld')">
     <button class="savebtn" data-save="${id}" aria-pressed="${saved.includes(id)}" aria-label="${L("Bewaar","Save")} ${esc(title(id))}">${ICON_SAVE}</button></div>
     <div class="meta"><div class="t"><span class="it">${esc(title(id))}</span><span class="num">Cat. ${id}</span></div><div class="r">${statusLine(id)}</div></div>
   </a>`;
@@ -289,7 +289,7 @@ function vDetail(id){
     <div class="crumbs"><a href="#collectie">← ${L("Collectie","Collection")}</a><span class="num">${i+1} / ${list.length}</span></div>
     <div class="dgrid">
       <div>
-        <div class="stage" id="stage" role="button" tabindex="0" aria-label="${L("Vergroot het werk","Enlarge the work")}"><img src="${LG(id)}" alt="Nanny Vriens-Koudenburg, ${esc(title(id))}" style="--c:${w.avg};aspect-ratio:${w.ar}"><span class="hint">${ICON_ZOOM} ${L("Vergroten","Enlarge")}</span></div>
+        <div class="stage" id="stage" role="button" tabindex="0" aria-label="${L("Vergroot het werk","Enlarge the work")}"><img src="${LG(id)}" srcset="${LS(id)}" sizes="(max-width:900px) 100vw, 60vw" alt="Nanny Vriens-Koudenburg, ${esc(title(id))}" style="--c:${w.avg};aspect-ratio:${w.ar}"><span class="hint">${ICON_ZOOM} ${L("Vergroten","Enlarge")}</span></div>
         ${dims?wallSVG(w,m):""}
       </div>
       <div class="info">
@@ -328,7 +328,7 @@ function vDetail(id){
   </div></div>
   <section class="band" style="padding-block:64px"><div class="wrap">
     <div class="head"><div><div class="label">${thName(w.thema)}</div><h2 style="font-size:clamp(28px,3vw,40px)">${L("Verwante werken","Related works")}</h2></div><a class="textlink" href="#collectie" data-theme-link="${w.thema}">${L("Meer in dit thema","More in this theme")}</a></div>
-    <div class="related">${rel.map(x=>`<a href="#werk-${x.id}"><img src="${T(x.id)}" alt="" loading="lazy" style="aspect-ratio:${x.ar}"><span class="it">${esc(title(x.id))}</span></a>`).join("")}</div>
+    <div class="related">${rel.map(x=>`<a href="#werk-${x.id}"><img src="${T(x.id)}" srcset="${TS(x.id)}" sizes="(max-width:700px) 50vw, 400px" alt="" loading="lazy" style="aspect-ratio:${x.ar}"><span class="it">${esc(title(x.id))}</span></a>`).join("")}</div>
   </div></section>
   ${sold?"":`<div class="mbar"><div><span class="it">${esc(title(id))}</span><span>${m.prijs?fmtEUR(m.prijs):(dims||L("Prijs op aanvraag","Price on request"))}</span></div><a class="btn" href="#contact" data-inquire="${id}" data-inquire-type="buy">${L("Reserveer","Reserve")}</a></div>`}`;
 }
@@ -426,7 +426,7 @@ function vContact(){
 function renderPicked(){
   const el=document.getElementById("picked"); if(!el) return;
   const ws=S.inquiry.works;
-  el.innerHTML = ws.length ? ws.map(id=>`<figure><img src="${T(id)}" alt=""><span><span class="it">${esc(title(id))}</span><br><span class="num" style="font-size:12px;color:var(--ink-2)">Cat. ${id}</span></span><button type="button" data-unpick="${id}" aria-label="${L("Verwijder","Remove")} ${esc(title(id))}">×</button></figure>`).join("") : `<span class="muted" style="font-size:14px">${L("Geen werk gekozen.","No work selected.")} <a href="#collectie">${L("Kies in de collectie","Choose from the collection")}</a> ${L("of beschrijf in uw bericht wat u zoekt.","or describe in your message what you are looking for.")}</span>`;
+  el.innerHTML = ws.length ? ws.map(id=>`<figure><img src="${T(id)}" srcset="${TS(id)}" sizes="(max-width:700px) 50vw, 400px" alt=""><span><span class="it">${esc(title(id))}</span><br><span class="num" style="font-size:12px;color:var(--ink-2)">Cat. ${id}</span></span><button type="button" data-unpick="${id}" aria-label="${L("Verwijder","Remove")} ${esc(title(id))}">×</button></figure>`).join("") : `<span class="muted" style="font-size:14px">${L("Geen werk gekozen.","No work selected.")} <a href="#collectie">${L("Kies in de collectie","Choose from the collection")}</a> ${L("of beschrijf in uw bericht wat u zoekt.","or describe in your message what you are looking for.")}</span>`;
 }
 function submitInquiry(e){
   e.preventDefault();
@@ -455,14 +455,14 @@ const vAbout = () => `
       <h1 class="display" style="margin-top:14px">${L("Over Nanny","About Nanny")}</h1>
       <p class="lead">${L("Nanny Vriens-Koudenburg (1939–2024) was een Nederlandse beeldend kunstenaar met een diep intuïtieve hand. In ruim dertig jaar maakte ze meer dan driehonderd expressieve werken.","Nanny Vriens-Koudenburg (1939–2024) was a Dutch visual artist with a deeply intuitive hand. Over more than thirty years she created over three hundred expressive works.")}</p>
     </div>
-    <figure style="margin:0;max-width:380px;justify-self:end;width:100%"><img src="img/portret.jpg" alt="${L("Portret van Nanny Vriens-Koudenburg","Portrait of Nanny Vriens-Koudenburg")}"></figure>
+    <figure style="margin:0;max-width:380px;justify-self:end;width:100%"><img src="img/portret.webp" alt="${L("Portret van Nanny Vriens-Koudenburg","Portrait of Nanny Vriens-Koudenburg")}"></figure>
   </div></div>
   <section style="padding-top:24px"><div class="wrap split top-al">
     <div class="prose">
       <p>${L("Ze begon als keramiste. Na jaren met klei volgde ze schilderlessen, onder meer bij de stichting Algemene Kreatieve Vorming in Bilthoven. Eerst schilderde ze vooral met waterverf, daarna met gemengde technieken zoals inkt en krijt. In haar latere jaren koos ze voor krachtige acryl, op papier en op doek.","She began as a ceramicist. After years of working with clay she took painting lessons, including at the Algemene Kreatieve Vorming foundation in Bilthoven. At first she painted mainly in watercolour, then in mixed techniques such as ink and chalk. In her later years she turned to bold acrylics, on paper and on canvas.")}</p>
       <p>${L("Haar werk beweegt tussen abstractie en figuratie en verkent verandering, herinnering, plaats en de menselijke ervaring. Een stadsgezicht kon een begin zijn, net als een landschap, een lichaam of een gemoedstoestand. Ze schilderde op instinct en met emotionele eerlijkheid, bij voorkeur op groot formaat en in primaire kleuren.","Her work moves between abstraction and figuration, exploring transformation, memory, place and the human experience. A cityscape could be a beginning, as could a landscape, a body or a state of mind. She painted with instinct and emotional honesty, preferably on a large scale and in primary colours.")}</p>
       <p>${L("Onder de naam Modern Art Lease &amp; Sale bracht ze haar werk zelf naar kantoren en praktijken. Haar laatste werk,","Under the name Modern Art Lease &amp; Sale she placed her own work in offices and practices. Her final work,")} <a href="#werk-071"><span class="it">Death Valley National Park, USA</span></a>${L(", sluit een krachtige nalatenschap af: een die nog altijd ontroert en inspireert.",", closes a powerful legacy: one that continues to move and inspire.")}</p>
-      <figure style="margin:20px 0 0"><img src="img/atelier.jpg" alt="${L("Nanny in haar atelier","Nanny in her studio")}" loading="lazy"><figcaption class="cap">${L("In het atelier, met","In the studio, with")} <a href="#werk-057"><span class="it">De Tram</span></a> ${L("op de ezel.","on the easel.")}</figcaption></figure>
+      <figure style="margin:20px 0 0"><img src="img/atelier.webp" alt="${L("Nanny in haar atelier","Nanny in her studio")}" loading="lazy"><figcaption class="cap">${L("In het atelier, met","In the studio, with")} <a href="#werk-057"><span class="it">De Tram</span></a> ${L("op de ezel.","on the easel.")}</figcaption></figure>
     </div>
     <div style="display:grid;gap:40px">
       <div><div class="label" style="margin-bottom:10px">${L("Tentoonstellingen, een selectie","Exhibitions, a selection")}</div>
